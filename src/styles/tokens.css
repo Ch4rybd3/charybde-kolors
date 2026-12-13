@@ -1,0 +1,107 @@
+/**
+ * Charybde Kolors — design tokens, derived from the Remora design system
+ * (frontend/src/styles/tokens.css). Same roles, same rules:
+ *
+ *   accent    One colour — here turquoise instead of Remora's teal.
+ *             Interaction only: active state, focus, selection.
+ *   severity  Semantic. Reused for ΔE verdicts and print failures.
+ *   data      Categorical: paint types, print results.
+ *
+ * Two surfaces, hairlines instead of shadows, square panels, 2px controls.
+ * Mobile deviation: the "ui" step is 14px (Remora: 13px) so touch controls
+ * stay legible at arm's length. Still four steps.
+ */
+:root, [data-theme='dark'] {
+  --surface-canvas:    11 18 31;      /* #0B121F */
+  --surface-panel:     14 22 34;      /* #0E1622 */
+  --surface-overlay:   19 28 43;      /* #131C2B */
+  --surface-hover:     20 30 46;      /* #141E2E */
+
+  --text-primary:      230 237 245;
+  --text-secondary:    163 179 188;
+  --text-muted:        107 124 137;
+  --text-inverse:      4 18 26;
+
+  --accent:            34 216 230;    /* #22D8E6 — turquoise */
+  --accent-hover:      26 182 196;    /* #1AB6C4 */
+  --accent-contrast:   4 18 26;
+
+  --border-hairline:   27 38 53;
+  --border-strong:     42 54 72;
+  --border-focus:      34 216 230;
+
+  --severity-critical: 255 62 62;
+  --severity-high:     255 140 0;
+  --severity-medium:   255 215 0;
+  --severity-low:      0 191 255;
+  --severity-info:     163 179 188;
+
+  --data-1: 122 162 247;
+  --data-2: 187 154 247;
+  --data-3: 247 118 142;
+  --data-4: 224 175 104;
+  --data-5: 125 207 255;
+  --data-6: 158 206 106;
+
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --surface-canvas:    247 249 251;
+  --surface-panel:     255 255 255;
+  --surface-overlay:   255 255 255;
+  --surface-hover:     240 244 248;
+
+  --text-primary:      15 26 38;
+  --text-secondary:    75 92 106;
+  --text-muted:        122 138 150;
+  --text-inverse:      255 255 255;
+
+  --accent:            8 131 148;     /* darkened turquoise, AA on white */
+  --accent-hover:      6 106 120;
+  --accent-contrast:   255 255 255;
+
+  --border-hairline:   223 230 237;
+  --border-strong:     198 209 220;
+  --border-focus:      8 131 148;
+
+  --severity-critical: 200 30 30;
+  --severity-high:     180 83 9;
+  --severity-medium:   161 98 7;
+  --severity-low:      3 105 161;
+  --severity-info:     87 100 111;
+
+  --data-1: 40 86 190;
+  --data-2: 116 63 189;
+  --data-3: 190 45 75;
+  --data-4: 158 106 24;
+  --data-5: 20 116 168;
+  --data-6: 79 133 40;
+
+  --shadow-overlay: 0 8px 24px rgb(15 26 38 / 0.12);
+  color-scheme: light;
+}
+
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-label: 11px;
+  --text-ui:    14px;
+  --text-prose: 15px;
+  --text-title: 19px;
+  --text-brand: 20px;
+  --tracking-label: 0.08em;
+
+  --radius-control: 2px;
+  --radius-pill: 9999px;
+
+  /* Spacing scale from the Remora brief: 4 / 8 / 12 / 16 / 24 / 32 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+
+  --nav-h: 60px;
+  --top-h: 52px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}

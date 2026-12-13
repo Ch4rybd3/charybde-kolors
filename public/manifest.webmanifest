@@ -1,0 +1,2 @@
+{ "name": "Charybde Kolors", "short_name": "Kolors", "start_url": ".", "display": "standalone",
+  "background_color": "#0B121F", "theme_color": "#0E1622", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

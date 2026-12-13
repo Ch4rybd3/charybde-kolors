@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.ch4rybd3.kolors",
+  "appName": "Charybde Kolors",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0B121F" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_kolors", "iconColor": "#22D8E6" }
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0B121F"/>
+  <!-- whirlpool: three concentric arcs, the Charybdis motif -->
+  <g fill="none" stroke-linecap="square" stroke-width="34">
+    <path d="M256 92a164 164 0 1 1-164 164" stroke="#22D8E6"/>
+    <path d="M256 168a88 88 0 1 1-88 88" stroke="#22D8E6" opacity=".7"/>
+  </g>
+  <circle cx="256" cy="256" r="26" fill="#E6EDF5"/>
+  <!-- paint drop -->
+  <path d="M120 300c0 0 -38 52 -38 78a38 38 0 0 0 76 0c0-26-38-78-38-78z" fill="#F7768E"/>
+</svg>

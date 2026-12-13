@@ -1,0 +1,37 @@
+{
+  "name": "charybde-kolors",
+  "version": "1.0.0",
+  "description": "Charybde Kolors — peinture de figurines & impression 3D",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "typecheck": "tsc",
+    "paints": "python3 scripts/build-paints.py ../miniature-paints/paints src/data/paints.json",
+    "android:sync": "vite build && npx cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "idb-keyval": "^6.3.0",
+    "lucide-preact": "^1.76.0",
+    "preact": "^11.2.0",
+    "spectral.js": "^3.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "@preact/preset-vite": "^2.10.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  },
+  "private": true,
+  "type": "module"
+}
