@@ -27,7 +27,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      - name: Android SDK (preinstalled on the runner)
+        run: |
+          SDKM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | $SDKM --licenses > /dev/null || true
+          $SDKM --install "platforms;android-36" "build-tools;36.0.0" > /dev/null
 
       - name: Version
         id: v
