@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 
 export type Own = 'owned' | 'low' | 'wish';
+export type Hazard = 'cd' | 'co' | 'ni' | 'mn' | 'cr' | 'pb' | 'hg' | 'x';
 export type PaintType = 'opaque' | 'air' | 'metallic' | 'wash' | 'contrast' | 'ink' | 'technical' | 'fluo' | 'primer' | 'spray';
 
 export interface CustomPaint { id: string; b: string; l: string; n: string; h: string; t: PaintType; c?: string }
@@ -33,12 +34,14 @@ export interface Settings {
   maxPaints: 1 | 2 | 3;
   maxDrops: number;
   hideDiscontinued: boolean;
+  avoidToxic: boolean;       // keep hazardous pigments out of mixes & suggestions
 }
 export interface State {
   v: 1;
   owned: Record<string, { s: Own; note?: string }>;
   custom: CustomPaint[];
   overrides: Record<string, string>;
+  toxic: Record<string, Hazard | 'none'>;   // manual hazard flags (override catalogue)
   recipes: Recipe[];
   projects: Project[];
   resins: Resin[];
@@ -51,9 +54,9 @@ export interface State {
 
 const KEY = 'charybde-kolors:v1';
 const initial = (): State => ({
-  v: 1, owned: {}, custom: [], overrides: {}, recipes: [], projects: [], resins: [], profiles: [], prints: [],
+  v: 1, owned: {}, custom: [], overrides: {}, toxic: {}, recipes: [], projects: [], resins: [], profiles: [], prints: [],
   shopping: [], timers: [],
-  settings: { theme: 'dark', brands: [], types: ['opaque'], source: 'owned', maxPaints: 3, maxDrops: 6, hideDiscontinued: true },
+  settings: { theme: 'dark', brands: [], types: ['opaque'], source: 'owned', maxPaints: 3, maxDrops: 6, hideDiscontinued: true, avoidToxic: false },
 });
 
 function load(): State {

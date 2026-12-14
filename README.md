@@ -22,13 +22,25 @@ IBM Plex Sans + JetBrains Mono), accent **turquoise** `#22D8E6`.
 - Fiche recette : méthode, **ombres & lumières** dérivées, enregistrement par projet,
   ajout des manquantes à la liste de courses.
 
-**Bibliothèque** — 4 892 références : Citadel, The Army Painter, AK Interactive, Vallejo,
-Golden (dont SoFlat), Kimera Kolors, Kaleido ColorWorks, Pro Acryl, Scale75,
+**Bibliothèque** — 4 992 références, filtrables par gamme réelle (SoFlat, 3rd Gen, Quick Gen…) : Citadel, The Army Painter, AK Interactive, Vallejo,
+Golden (dont les 60 SoFlat), Kimera Kolors, Kaleido ColorWorks, Pro Acryl, Scale75,
 Green Stuff World, Reaper, P3, Turbo Dork.
 - Statuts possédée / presque vide / envie, notes, **mode inventaire** (cochage rapide).
 - **Équivalences** inter-marques, ou dans ta collection uniquement.
 - **Calibration** d'une peinture depuis une photo de ta propre goutte séchée, ou saisie hex.
 - Peintures personnalisées.
+
+**Atelier de mélange** — roue chromatique (teinte × saturation) avec ta collection,
+pistes de mélange (lumières, lumières chaudes, ombres colorées/froides, ton cassé,
+intensifier, réchauffer/refroidir), harmonies reliées à tes peintures, **couverture** de ta
+collection (teintes atteignables seules ou à 2) et **suggestions d'achat** classées par
+nombre de teintes débloquées.
+
+**Sets** — packs fabricant (Golden SoFlat Pop/Zing, AK 3rd Gen 116xx, AK Quick Gen 175xx…) :
+ajout du set entier à la collection / aux envies / aux courses, ou peinture par peinture.
+
+**Toxicité** — pigments à risque signalés (cadmium, cobalt, nickel, chrome… sur les gammes
+artistes Golden), marquage manuel possible, option pour les exclure des mélanges.
 
 **Projets** — étapes Impression → Nettoyage → Cure → Ébavurage → Sous-couche →
 Peinture → Vernis → Soclage → Terminé, photos, recettes liées, notes, historique.

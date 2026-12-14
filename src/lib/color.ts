@@ -115,3 +115,33 @@ export function hslToHex(h: number, s: number, l: number) {
   const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
   return rgbToHex([f(0) * 255, f(8) * 255, f(4) * 255]);
 }
+
+export function labToRgb([L, a, b]: Lab): { rgb: RGB; inGamut: boolean } {
+  const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
+  const inv = (t: number) => (t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27));
+  const X = inv(fx) * 0.95047, Y = inv(fy), Z = inv(fz) * 1.08883;
+  const lr = X * 3.2404542 + Y * -1.5371385 + Z * -0.4985314;
+  const lg = X * -0.969266 + Y * 1.8760108 + Z * 0.041556;
+  const lb = X * 0.0556434 + Y * -0.2040259 + Z * 1.0572252;
+  const g = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055) * 255;
+  const rgb: RGB = [g(lr), g(lg), g(lb)];
+  const inGamut = rgb.every((v) => v >= -0.5 && v <= 255.5);
+  return { rgb, inGamut };
+}
+export const lchToLab = (L: number, C: number, h: number): Lab => [L, C * Math.cos(h * rad), C * Math.sin(h * rad)];
+
+/** French colour name from Lab, good enough to say "il te manque du jaune". */
+export function hueName(l: Lab): string {
+  const C = labChroma(l), h = labHue(l), L = l[0];
+  if (C < 10) return L > 80 ? 'blanc cassé' : L < 25 ? 'noir' : 'gris';
+  if (h >= 35 && h < 95 && L < 55) return C < 25 ? 'brun terne' : 'brun';
+  if (h >= 95 && h < 125 && L < 50) return 'kaki';
+  // Lab hue of sRGB primaries: red ≈ 40°, yellow ≈ 103°, green ≈ 136°, cyan ≈ 197°, blue ≈ 306°, magenta ≈ 328°
+  const names: [number, string][] = [
+    [20, 'magenta'], [50, 'rouge'], [78, 'orange'], [93, 'jaune orangé'], [112, 'jaune'], [130, 'vert-jaune'],
+    [170, 'vert'], [195, 'vert d’eau'], [230, 'turquoise'], [265, 'bleu ciel'], [300, 'bleu'], [315, 'bleu-violet'], [340, 'violet'], [360, 'magenta'],
+  ];
+  const n = names.find(([lim]) => h < lim)![1];
+  if (L > 78 && C < 45) return n === 'rouge' || n === 'magenta' ? 'rose' : n + ' pâle';
+  return n;
+}

@@ -14,7 +14,7 @@ export function MoreScreen() {
   const items: [string, any, string, string?][] = [
     ['more/shop', ShoppingCart, 'Liste de courses', shopN ? String(shopN) : undefined],
     ['more/recipes', BookOpen, 'Recettes enregistrées', recN ? String(recN) : undefined],
-    ['more/harmony', Palette, 'Harmonies de couleurs'],
+    ['atelier', Palette, 'Atelier de mélange & harmonies'],
     ['more/settings', Settings, 'Réglages'],
     ['more/backup', HardDriveDownload, 'Sauvegarde & restauration'],
     ['more/about', Info, 'À propos & sources'],
@@ -258,6 +258,7 @@ export function SettingsScreen() {
             <div class="label">Catalogue</div>
             <div class="panel panel-body">
               <Switch on={s.hideDiscontinued} onChange={(v) => set((x) => { x.hideDiscontinued = v; })} label="Masquer les gammes discontinuées" sub="Sauf celles que tu possèdes" />
+              <Switch on={s.avoidToxic} onChange={(v) => set((x) => { x.avoidToxic = v; })} label="Éviter les pigments toxiques" sub="Exclus des mélanges et des suggestions d’achat" />
             </div>
           </div>
           <div class="section mt4">

@@ -1,6 +1,6 @@
 {
   "name": "charybde-kolors",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Charybde Kolors — peinture de figurines & impression 3D",
   "scripts": {
     "dev": "vite --host",

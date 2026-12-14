@@ -1,17 +1,19 @@
 import { useEffect } from 'preact/hooks';
-import { Pipette, Library, FolderKanban, Printer, Menu } from 'lucide-preact';
+import { Pipette, Library, FolderKanban, Printer, Menu, Palette } from 'lucide-preact';
 import { nav, useRoute } from './router';
 import { useStore, useToast } from './lib/store';
 import { PickerScreen } from './screens/Picker';
 import { MatchScreen } from './screens/Match';
-import { LibraryScreen, PaintDetailScreen } from './screens/Library';
+import { LibraryScreen, PaintDetailScreen, SetDetailScreen } from './screens/Library';
+import { AtelierScreen } from './screens/Atelier';
 import { ProjectsScreen, ProjectDetailScreen } from './screens/Projects';
 import { PrintScreen } from './screens/Print';
 import { MoreScreen, ShoppingScreen, RecipesScreen, RecipeDetailScreen, HarmonyScreen, SettingsScreen, BackupScreen, AboutScreen } from './screens/More';
 
 const TABS = [
   ['pick', Pipette, 'Pipette', ['pick', 'match']],
-  ['lib', Library, 'Peintures', ['lib']],
+  ['atelier', Palette, 'Atelier', ['atelier']],
+  ['lib', Library, 'Biblio', ['lib']],
   ['proj', FolderKanban, 'Projets', ['proj']],
   ['print', Printer, '3D', ['print']],
   ['more', Menu, 'Plus', ['more']],
@@ -21,7 +23,8 @@ function Screen({ parts }: { parts: string[] }) {
   const [a, b] = parts;
   switch (a) {
     case 'match': return <MatchScreen />;
-    case 'lib': return b === 'p' ? <PaintDetailScreen /> : <LibraryScreen />;
+    case 'lib': return b === 'p' ? <PaintDetailScreen /> : b === 'set' ? <SetDetailScreen /> : <LibraryScreen />;
+    case 'atelier': return <AtelierScreen />;
     case 'proj': return b ? <ProjectDetailScreen /> : <ProjectsScreen />;
     case 'print': return <PrintScreen />;
     case 'more':

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { SlidersHorizontal, ShoppingCart, Save, Droplet, AlertTriangle, Library } from 'lucide-preact';
-import { TopBar, Sheet, Empty, BrandChips, Field, Swatch } from '../ui';
+import { TopBar, Sheet, Empty, BrandChips, Field, Swatch, HazardBadge, Switch } from '../ui';
 import { nav, useRoute } from '../router';
 import { allPaints, paint, TYPE_LABEL, TYPE_ORDER, brandName, labOf, type Paint } from '../lib/paints';
 import { addShopping, getState, setState, toast, uid, useStore, type PaintType } from '../lib/store';
@@ -29,6 +29,7 @@ export function MatchScreen() {
       (settings.brands.length === 0 || settings.brands.includes(p.b)) &&
       settings.types.includes(p.t) &&
       !(settings.hideDiscontinued && p.x) &&
+      !(settings.avoidToxic && p.z) &&
       (settings.source === 'all' || isOwned(p.id)));
   }, [sKey, oKey]);
 
@@ -82,6 +83,7 @@ export function MatchScreen() {
                     })}>{TYPE_LABEL[t]}</button>
                   ))}
                 </div>
+                <div class="mt2"><Switch on={settings.avoidToxic} onChange={(v) => set((s) => { s.avoidToxic = v; })} label="Exclure les pigments toxiques" sub="Cadmium, cobalt, nickel…" /></div>
                 <div class="grid2 mt3">
                   <Field label="Peintures max">
                     <div class="seg">{([1, 2, 3] as const).map((n) => <button key={n} class={settings.maxPaints === n ? 'on' : ''} onClick={() => set((s) => { s.maxPaints = n; })}>{n}</button>)}</div>
@@ -217,7 +219,7 @@ function RecipeSheet({ r, target, zone, onClose }: { r: MixResult; target: strin
             {ps.length > 1 ? <span class="drops"><Droplet size={12} /> {x.drops}</span> : null}
             <Swatch hex={x.p.h} own={getState().owned[x.id]?.s} />
             <div style="flex:1;min-width:0">
-              <div style="font-weight:500">{x.p.n}{x.p.a ? <span class="badge tone-mid" style="margin-left:6px">hex estimé</span> : null}</div>
+              <div style="font-weight:500">{x.p.n}{x.p.z ? <HazardBadge z={x.p.z} /> : null}{x.p.a ? <span class="badge tone-mid" style="margin-left:6px">hex estimé</span> : null}</div>
               <div class="sub muted" style="font-size:12px">{brandName(x.p.b)} · {x.p.l}{x.p.c ? ' · ' + x.p.c : ''}</div>
             </div>
             {!isOwned(x.id) ? <span class="badge tone-info">à acheter</span> : null}

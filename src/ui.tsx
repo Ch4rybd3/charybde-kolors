@@ -2,8 +2,8 @@ import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { ArrowLeft, Check, Search, X, Inbox } from 'lucide-preact';
 import { back } from './router';
-import { allPaints, BRAND_ORDER, brandName, labOf, paintSub, TYPE_LABEL, type Paint } from './lib/paints';
-import { getState, useStore, type Own } from './lib/store';
+import { allPaints, BRAND_ORDER, brandName, labOf, paintSub, TYPE_LABEL, HAZARD, type Paint } from './lib/paints';
+import { getState, useStore, type Own, type Hazard } from './lib/store';
 import { labHue, labChroma, inkOn } from './lib/color';
 
 export function TopBar({ title, backTo, children }: { title?: string; backTo?: string; children?: ComponentChildren }) {
@@ -77,7 +77,7 @@ export function PaintRow({ p, onClick, right, selected }: { p: Paint; onClick?: 
     <button class={`row ${selected ? 'selected' : ''}`} onClick={onClick}>
       <Swatch hex={p.h} own={own} />
       <div class="main">
-        <div class="name">{p.n}</div>
+        <div class="name">{p.n}{p.z ? <HazardBadge z={p.z} /> : null}</div>
         <div class="sub">{paintSub(p)}</div>
       </div>
       {right ?? <span class="label">{TYPE_LABEL[p.t]}</span>}
@@ -149,4 +149,13 @@ export function HexTile({ hex, label }: { hex: string; label: string }) {
 export function fmtDate(t: number | string) {
   const d = new Date(t);
   return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+export function HazardBadge({ z, long }: { z: Hazard; long?: boolean }) {
+  const h = HAZARD[z];
+  return (
+    <span class={`badge ${h.level === 'high' ? 'tone-bad' : 'tone-far'}`} style="margin-left:6px;vertical-align:1px" title={h.label}>
+      ⚠ {long ? h.label : h.short}
+    </span>
+  );
 }
