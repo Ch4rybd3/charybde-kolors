@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# One build at a time, in push order: the newest commit is always the latest release.
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
